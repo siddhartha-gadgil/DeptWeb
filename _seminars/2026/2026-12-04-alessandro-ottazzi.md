@@ -1,10 +1,8 @@
 ---
-# The Venue you wanted has already been booked. Please visit https://math.iisc.ac.in/lecture-hall-calendar.html and change venue accordingly.
-published: false
 speaker: Alessandro Ottazzi (UNSW, Sydney, Australia)
 title: "Sub-Riemannian manifolds and nilpotent Lie groups"
 date: 4 December, 2026
-time: 11:30 am
+time: 4 pm
 venue: LH-1, Mathematics Department
 series: "APRG Seminar"
 website: https://math.iisc.ac.in/~aprg/index.php?id=seminar25-26
