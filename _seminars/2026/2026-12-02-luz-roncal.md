@@ -5,7 +5,7 @@ date: 2 December, 2026
 time: 11:30 am
 venue: LH-1, Mathematics Department
 series: "APRG Seminar"
-website: https://math.iisc.ac.in/~aprg/index.php?id=seminar25-26
+website: https://math.iisc.ac.in/~aprg/index.php?id=seminar26-27
 ---
 
 How does restricting the radii of circular averages to a fractal set affect their maximal estimates? This question connects classical problems in harmonic analysis with the
