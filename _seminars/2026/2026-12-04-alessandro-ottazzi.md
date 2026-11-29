@@ -5,7 +5,7 @@ date: 4 December, 2026
 time: 4 pm
 venue: LH-1, Mathematics Department
 series: "APRG Seminar"
-website: https://math.iisc.ac.in/~aprg/index.php?id=seminar25-26
+website: https://math.iisc.ac.in/~aprg/index.php?id=seminar26-27
 ---
 
 The motion planning problem consists of finding curves that connect two given points in a geodesic metric space. Algorithms exist to construct such curves in the setting of
