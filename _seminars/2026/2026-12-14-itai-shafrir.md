@@ -9,7 +9,7 @@ website: https://math.iisc.ac.in/~aprg/index.php?id=seminar26-27
 ---
 
 More than 30 years ago Bethuel, Brezis and H\'elein published their seminal book in which they described the asymptotic behavior, as
-$\varepsilon \to 0$, of the minimizers $\{u_\varepsilon\}$ of the energy
+$\varepsilon \to 0$, of the minimizers $\\{u_\varepsilon\\}$ of the energy
 \begin{equation}
 E_\varepsilon(u) = \frac{1}{2}\int_\Omega \left( |\nabla u|^2 + \frac{1}{2\varepsilon^2}\left(1 - |u|^2\right)^2 \right) dx
 \end{equation}
