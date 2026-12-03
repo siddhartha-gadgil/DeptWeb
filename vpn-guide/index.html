@@ -1,0 +1,200 @@
+---
+title: Connect to the IISc VPN
+---
+<!-- short version of the DIGITS vpn pdfs, https://digits.iisc.ac.in/instruction-on-how-to-download-and-connect-vpn/
+     link a tab directly with #mac, #linux etc -->
+<style>
+  .vpn { font-size: 1.2rem; max-width: 46em; }
+  .vpn ol > li { margin-bottom: 1.2em; }
+  .vpn summary { font-size: .95rem; color: #3498db; cursor: pointer; }
+  .vpn details > div { font-size: 1.05rem; margin: .4em 0 0 1em; padding-left: .8em; border-left: 3px solid #eee; }
+  .vpn details img { display: block; max-width: 100%; max-height: 420px; margin: .4em 0; border: 1px solid #ccc; }
+  .vpn pre { background: #f4f4f4; padding: .6em; font-size: .8rem; white-space: pre-wrap; }
+  .vpn .ring { border: 2px dotted red; border-radius: 50%; padding: 0 .45em; }
+  .vpn .file { font-family: monospace; background: #f1f1f1; border: 1px solid #ccc; border-radius: 3px; padding: 0 .3em; }
+</style>
+
+<div class="vpn">
+<h2>Connect to the IISc VPN</h2>
+<p>Set it up from outside IISc.</p>
+
+<ul class="nav nav-pills mb-3" role="tablist">
+  <li class="nav-item"><a class="nav-link active" id="tab-windows" data-toggle="pill" href="#windows">Windows</a></li>
+  <li class="nav-item"><a class="nav-link" id="tab-mac" data-toggle="pill" href="#mac">Mac</a></li>
+  <li class="nav-item"><a class="nav-link" id="tab-linux" data-toggle="pill" href="#linux">Linux</a></li>
+  <li class="nav-item"><a class="nav-link" id="tab-android" data-toggle="pill" href="#android">Android</a></li>
+  <li class="nav-item"><a class="nav-link" id="tab-iphone" data-toggle="pill" href="#iphone">iPhone / iPad</a></li>
+</ul>
+
+<div class="tab-content">
+
+<!-- windows -->
+<div class="tab-pane fade show active" id="windows">
+  <ol>
+    <li><a class="btn btn-primary" href="https://login.iisc.ac.in" target="_blank">Open VPN portal</a>
+      → <b>Single sign-on</b> → <b>Download for Windows</b> and the <b>first</b> <b>Download for Windows, macOS, Linux</b>
+      <details><summary>Show me</summary><div>
+        Click <b>Single sign-on</b> and sign in with your IISc email and password. Then click these two links:
+        under <i>Sophos Connect client</i>, <b>Download for Windows</b>; under <i>SSL VPN configuration</i>, the <b>first</b> <b>Download for Windows, macOS, Linux</b>.
+        <img src="img/win-portal-download.png" alt="The two links to click"></div></details></li>
+    <li>Open the downloaded <span class="file">SophosConnect…</span> file → <b>Install</b>
+      <details><summary>Show me</summary><div>
+        Click the <i class="fa fa-download"></i> arrow at the top-right of your browser, then click the <span class="file">SophosConnect…</span> file.
+        If Windows asks “Do you want to allow this app…”, click <b>Yes</b>.
+        Tick the box <b>I accept…</b>, click <b>Install</b>, then <b>Finish</b>.</div></details></li>
+    <li>Open <b>Sophos Connect</b> → <b>Import connection</b> → pick the <span class="file">sslvpn-…</span> file
+      <details><summary>Show me</summary><div>
+        Press the <kbd title="Not a 2×2 matrix."><svg viewBox="0 0 16 16" width="1em" height="1em" style="vertical-align: -.125em" aria-label="Windows logo"><path fill="currentColor" d="M0 0h7.5v7.5H0zM8.5 0H16v7.5H8.5zM0 8.5h7.5V16H0zM8.5 8.5H16V16H8.5z"/></svg></kbd> Windows key, type <b>Sophos Connect</b> and press <kbd>Enter</kbd>.
+        If no window opens, look at the bottom-right corner of the screen, next to the time:
+        click the small arrow <span class="ring">^</span>, then double-click the round blue <b>C</b> icon.
+        <img src="img/win-tray.png" alt="The small arrow next to the time, and the Sophos Connect icon">
+        Click <b>Import connection</b>. Open <b>Downloads</b>, pick the <span class="file">sslvpn-…</span> file and click <b>Open</b>.</div></details></li>
+    <li><b>Connect</b> → <b>Single sign-on (SSO)</b> <b class="text-success"><i class="fa fa-check-circle"></i> Done.</b>
+      <details><summary>Show me</summary><div>
+        Click <b>Connect</b>, then the blue <b>Single sign-on (SSO)</b> button on the right.
+        If a browser window opens, sign in there. A green tick means you are connected.
+        <img src="img/win-sso.png" alt="The Single sign-on (SSO) button"></div></details></li>
+  </ol>
+  <div class="mb-3"><b>Next time:</b> <span class="ring" title="Not a wedge product.">^</span> by the clock → the blue <b>C</b> icon → <b>Connect</b> → <b>Single sign-on (SSO)</b>
+    <details><summary>Show me</summary><div>
+      Look at the bottom-right corner of the screen, next to the time. Click the small arrow <span class="ring">^</span>,
+      then double-click the round blue <b>C</b> icon. Click <b>Connect</b>, then <b>Single sign-on (SSO)</b>.
+      <img src="img/win-tray.png" alt="The small arrow next to the time, and the Sophos Connect icon"></div></details></div>
+  <p><b>Not connecting?</b> <span class="ring">⋮</span> at the top-right of Sophos Connect → <b>Force SSO re-login</b> → <b>Connect</b></p>
+</div>
+
+<!-- mac -->
+<div class="tab-pane fade" id="mac">
+  <ol>
+    <li><a class="btn btn-primary" href="https://login.iisc.ac.in" target="_blank">Open VPN portal</a>
+      → <b>Single sign-on</b> → the <b>first</b> <b>Download for Windows, macOS, Linux</b> (not “Download for macOS”)
+      <details><summary>Show me</summary><div>
+        Click <b>Single sign-on</b> and sign in with your IISc email and password.
+        Under <i>SSL VPN configuration</i>, click the <b>first</b> <b>Download for Windows, macOS, Linux</b>.
+        Do <b>not</b> click “Download for macOS”: that is the wrong app.
+        <img src="img/mac-portal-download.png" alt="The link to click, and the one to avoid"></div></details></li>
+    <li><a class="btn btn-primary" href="https://openvpn.net/downloads/openvpn-connect-v3-macos.dmg">Download OpenVPN Connect</a>
+      → open it → install
+      <details><summary>Show me</summary><div>
+        When it has downloaded, click the <i class="fa fa-download"></i> arrow at the top-right of your browser, then click the <span class="file">openvpn-connect…</span> file.
+        It shows two installers. To find yours, click the <i class="fa fa-apple"></i> logo at the top-left of the screen, then <b>About This Mac</b>:
+        “Chip: Apple M…” means <b>Apple Silicon</b>, “Processor: Intel” means <b>Intel</b>.
+        <img src="img/mac-pick-installer.png" alt="The Intel and Apple Silicon installers">
+        Double-click that installer, then click <b>Continue</b>, <b>Agree</b>, <b>Install</b>, type your Mac’s password, and <b>Close</b>.</div></details></li>
+    <li>Open <b>OpenVPN Connect</b> → <b>Upload File</b> → pick the <span class="file">sslvpn-…</span> file
+      <details><summary>Show me</summary><div>
+        Press <kbd>⌘ Command</kbd> + <kbd>Space</kbd>, type <b>OpenVPN</b> and press <kbd>Return</kbd>.
+        The first time, accept the notice, and click <b>Allow</b> if your Mac asks.
+        Click <b>Upload File</b>. Open <b>Downloads</b>, pick the <span class="file">sslvpn-…</span> file, click <b>Open</b>, then <b>Connect</b>.</div></details></li>
+    <li><b>Connect</b> → your IISc email and password <b class="text-success"><i class="fa fa-check-circle"></i> Done.</b>
+      <details><summary>Show me</summary><div>
+        Username: your full IISc email (like <i>youruid@iisc.ac.in</i>). Password: your IISc email password. Click the <b>Enter</b> button.
+        “Securely Connected!” means you are connected.</div></details></li>
+  </ol>
+  <p><b>Next time:</b> open <b>OpenVPN Connect</b> (<kbd>⌘ Command</kbd> + <kbd>Space</kbd>, type OpenVPN) → <b>Connect</b></p>
+</div>
+
+<!-- linux -->
+<div class="tab-pane fade" id="linux">
+  <ol>
+    <li><a class="btn btn-primary" href="https://login.iisc.ac.in" target="_blank">Open VPN portal</a>
+      → <b>Single sign-on</b> → the <b>first</b> <b>Download for Windows, macOS, Linux</b>
+      <details><summary>Show me</summary><div>
+        Click <b>Single sign-on</b> and sign in with your IISc email and password.
+        Under <i>SSL VPN configuration</i>, click the <b>first</b> <b>Download for Windows, macOS, Linux</b>. Leave the file in <b>Downloads</b>.
+        <img src="img/linux-portal-download.png" alt="The link to click"></div></details></li>
+    <li><button class="btn btn-primary" onclick="navigator.clipboard.writeText(document.getElementById('linux-cmd').textContent); this.textContent = 'Copied!'">Copy command</button>
+      → paste into a Terminal → <kbd>Enter</kbd> (Ubuntu / Debian)
+      <details><summary>Show me</summary><div>
+        Press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd title="Not the transpose.">T</kbd> to open a Terminal, press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd title="Not a vector space.">V</kbd> to paste, then <kbd>Enter</kbd>.
+        When asked, type your computer’s login password and press <kbd>Enter</kbd>.
+        Nothing shows on screen while you type it; that is normal. Wait until it finishes. The command:
+<pre id="linux-cmd">f=$(ls -t ~/Downloads/sslvpn-*.ovpn 2>/dev/null | head -n1); if [ -f "$f" ]; then
+  sudo apt-get update
+  sudo apt-get install -y network-manager-openvpn network-manager-openvpn-gnome
+  sudo systemctl restart NetworkManager; sleep 5
+  sed -i 's/^route remote_host 255.255.255.255 net_gateway/;&amp;/' "$f"
+  sudo nmcli connection import type openvpn file "$f"
+  sudo nmcli connection modify "$(basename "$f" .ovpn)" connection.id IISc-VPN
+  sudo nmcli connection modify IISc-VPN ipv4.never-default yes
+  sudo nmcli connection modify IISc-VPN +ipv4.routes "10.0.0.0/8"
+  sudo nmcli connection modify IISc-VPN +ipv4.routes "172.16.0.0/16"
+  sudo nmcli connection modify IISc-VPN ipv4.dns-search "~iisc.ac.in,~iisc.in,~iisc.ernet.in,~10.in-addr.arpa,~16.172.in-addr.arpa"
+else echo "No VPN file in Downloads: please do step 1 first."; fi</pre></div></details></li>
+    <li><b>Settings → Network</b> → <span class="ring"><i class="fa fa-cog"></i></span> next to <b>IISc-VPN</b> → <b>Identity</b>: your IISc email and password → <b>Apply</b> → switch it on
+      <b class="text-success"><i class="fa fa-check-circle"></i> Done.</b>
+      <details><summary>Show me</summary><div>
+        Click the top-right corner of the screen, then the <i class="fa fa-cog"></i> <b>Settings</b> icon, then <b>Network</b>.
+        In the <i>VPN</i> section, click the gear next to <b>IISc-VPN</b>.
+        Click the <b>Identity</b> tab. User name: your full IISc email. Password: your IISc email password. Click <b>Apply</b>.
+        <img src="img/linux-identity.png" alt="The Identity tab">
+        Then turn on the switch next to <b>IISc-VPN</b>. A VPN icon appears at the top of the screen.</div></details></li>
+  </ol>
+  <p><b>Next time:</b> <b>Settings → Network</b> → switch <b>IISc-VPN</b> on</p>
+</div>
+
+<!-- android -->
+<div class="tab-pane fade" id="android">
+  <p>Do these steps on the phone itself.</p>
+  <ol>
+    <li><a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=net.openvpn.openvpn" target="_blank">Get OpenVPN Connect</a> → <b>Install</b></li>
+    <li><a class="btn btn-primary" href="https://login.iisc.ac.in" target="_blank">Open VPN portal</a>
+      → <b>Single sign-on</b> → <b>Download for Android and iOS</b>
+      <details><summary>Show me</summary><div>
+        Tap <b>Single sign-on</b> and sign in with your IISc email and password.
+        Scroll down and tap the last link, <b>Download for Android and iOS</b>.
+        <img src="img/phone-portal-download.png" alt="The link to tap"></div></details></li>
+    <li>Open <b>OpenVPN Connect</b> → <b>Upload File</b> → <b>Browse</b> → pick the <span class="file">sslvpn-…</span> file → <b>OK</b>
+      <details><summary>Show me</summary><div>
+        Open the <b>OpenVPN Connect</b> app (accept the agreement the first time).
+        Tap <b>Upload File</b> at the top, then <b>Browse</b>. Open <b>Downloads</b>, tap the <span class="file">sslvpn-…</span> file, then <b>OK</b>.</div></details></li>
+    <li>Username: your IISc email → <b>Connect</b> → password → <b>OK</b> <b class="text-success"><i class="fa fa-check-circle"></i> Done.</b>
+      <details><summary>Show me</summary><div>
+        Type your full IISc email as <b>Username</b> and tap <b>Connect</b>. If the phone asks to allow a VPN, tap <b>OK</b>.
+        Type your IISc email password and tap <b>OK</b>. <b>CONNECTED</b> means you are connected.</div></details></li>
+  </ol>
+  <p><b>Next time:</b> <b>OpenVPN Connect</b> → tap the switch → password → <b>OK</b></p>
+</div>
+
+<!-- iphone -->
+<div class="tab-pane fade" id="iphone">
+  <p>Do these steps on the iPhone or iPad itself.</p>
+  <ol>
+    <li><a class="btn btn-primary" href="https://apps.apple.com/app/openvpn-connect/id590379981" target="_blank">Get OpenVPN Connect</a> → <b>Get</b></li>
+    <li><a class="btn btn-primary" href="https://login.iisc.ac.in" target="_blank">Open VPN portal</a>
+      → <b>Single sign-on</b> → <b>Download for Android and iOS</b>
+      <details><summary>Show me</summary><div>
+        Tap <b>Single sign-on</b> and sign in with your IISc email and password.
+        Scroll down and tap the last link, <b>Download for Android and iOS</b>. If asked, tap <b>Download</b>.
+        <img src="img/phone-portal-download.png" alt="The link to tap"></div></details></li>
+    <li><b>Files</b> app → tap the <span class="file">sslvpn-…</span> file → <b>Share</b> → <b>OpenVPN</b> → <b>Add</b>
+      <details><summary>Show me</summary><div>
+        Open the <b>Files</b> app (blue folder icon), tap <b>Recents</b>, then tap the <span class="file">sslvpn-…</span> file.
+        Tap the <b>Share</b> icon (a square with an arrow pointing up), then <b>OpenVPN</b>.
+        If OpenVPN is not in the row of apps, swipe the row to the left and tap <b>More</b>.
+        The app opens: tap <b>Add</b>.
+        <img src="img/ios-open-file.png" alt="Tap the file, tap Share, choose OpenVPN"></div></details></li>
+    <li>Username: your IISc email → <b>Connect</b> → <b>Allow</b> → password → <b>OK</b> <b class="text-success"><i class="fa fa-check-circle"></i> Done.</b>
+      <details><summary>Show me</summary><div>
+        Type your full IISc email as <b>Username</b> and tap <b>Connect</b>.
+        Tap <b>Allow</b> when asked, and confirm with your passcode or Face ID.
+        Type your IISc email password and tap <b>OK</b>. <b>CONNECTED</b> means you are connected.</div></details></li>
+  </ol>
+  <p><b>Next time:</b> <b>OpenVPN Connect</b> → tap the switch → password → <b>OK</b></p>
+</div>
+
+</div>
+
+<p class="text-muted mt-4" style="font-size: 1rem">Stuck? Refer to the <a href="https://digits.iisc.ac.in/instruction-on-how-to-download-and-connect-vpn/" target="_blank">full official guides by DIGITS</a>.</p>
+</div>
+
+<script>
+  // #hash wins, otherwise guess from the browser
+  var ua = navigator.userAgent;
+  var device = /Android/.test(ua) ? 'android'
+    : /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'iphone'
+    : /Mac/.test(ua) ? 'mac'
+    : /Linux/.test(ua) ? 'linux'
+    : 'windows';
+  $(document.getElementById('tab-' + location.hash.slice(1)) || document.getElementById('tab-' + device)).tab('show');
+</script>
