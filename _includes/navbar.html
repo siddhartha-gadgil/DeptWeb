@@ -149,9 +149,6 @@
           {% assign navbar_now = site.time | date: '%s' | plus: 0 %}
           {% assign email_tree_new_expiry = email_tree_new_until | date: '%s' | plus: 0 %}
           <li><a class="dropdown-item" href="{{ site.baseurl }}/email-tree.html">Email tree{% if navbar_now < email_tree_new_expiry %} <span id="email-tree-new" class="badge badge-light ml-1" style="font-weight: 400;" data-new-until="{{ email_tree_new_until }}">new</span>{% endif %}</a></li>
-          <li><a class="dropdown-item" href="{{site.baseurl}}/comprehensive-report-templates.html">Comprehensive Report Templates</a> </li>
-          <li><a class="dropdown-item" href="{{site.baseurl}}/TAform.docx">TA form</a> </li>
-          <li><a class="dropdown-item" href="{{site.baseurl}}/fileIndex.html">Department Forms</a></li>
           <li><a class="dropdown-item" href="{{ site.baseurl }}/forms/">Forms</a></li>
 
           <!-- <li><a class="dropdown-item" href="{{ site.baseurl}}/IIScForms.html">IISc Forms</a></li> -->
