@@ -1,6 +1,6 @@
 ---
 speaker: Itai Shafrir (Technion, Haifa, Israel)
-title: "Minimizers of Ginzburg-Landau type energies with strong and weak anchoring. Part I"
+title: "Minimizers of Ginzburg-Landau type energies with strong and weak anchoring. Part II"
 date: 15 December, 2026
 time: 2:30 pm
 venue: LH-1, Mathematics Department
