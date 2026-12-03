@@ -11,8 +11,7 @@ website: https://math.iisc.ac.in/~aprg/index.php?id=seminar26-27
 More than 30 years ago Bethuel, Brezis and H\'elein published their seminal book in which they described the asymptotic behavior, as
 $\varepsilon \to 0$, of the minimizers $\{u_\varepsilon\}$ of the energy
 \begin{equation}
-E_\varepsilon(u) = \frac{1}{2}\int_\Omega \left( |\nabla u|^2
-+ \frac{1}{2\varepsilon^2}\bigl(1 - |u|^2\bigr)^2 \right) dx
+E_\varepsilon(u) = \frac{1}{2}\int_\Omega \left( |\nabla u|^2 + \frac{1}{2\varepsilon^2}\left(1 - |u|^2\right)^2 \right) dx
 \end{equation}
 over $H^1_g(\Omega, \mathbb{C})$, where $g : \partial\Omega \to S^1$ is a given smooth function of degree $D \geq 1$. Prescribing a Dirichlet boundary
 condition is often called "strong anchoring" by the physicists. An alternative way to prescribe boundary conditions, which appears in some
