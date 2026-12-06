@@ -1,6 +1,6 @@
 
 ---
-speaker: Thomas Brüstle (Université de Sherbrooke and Bishop's University, Canada)
+speaker: "Thomas Brüstle (Université de Sherbrooke and Bishop's University, Canada)"
 title: "Algebraic structures in Topological Data Analysis: Persistent homology"
 date: 19 February, 2027
 time:  3 – 5 pm (with a 15 minute break in between)
