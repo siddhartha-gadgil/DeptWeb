@@ -1,4 +1,3 @@
-
 ---
 speaker: Thomas Br&uuml;stle (Universit&eacute; de Sherbrooke and Bishop's University, Canada)
 title: "Algebraic structures in Topological Data Analysis: Persistent homology"
