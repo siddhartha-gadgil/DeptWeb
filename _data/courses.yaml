@@ -93,18 +93,18 @@ jan2027:
       instructor: Siddhartha Gadgil
       timing: TBA
       venue: TBA
-    - code: "TBA"
-      name: "TBA"
-      instructor: Srikanth K. Iyer
-      timing: TBA
-      venue: TBA
+    # - code: "TBA"
+    #   name: "TBA"
+    #   instructor: Srikanth K. Iyer
+    #   timing: TBA
+    #   venue: TBA
     - code: MA 347A
       name: Topics in Finite Elements
       instructor: Thirupathi Gudi
       timing: TBA
       venue: TBA
-    - code: TBA
-      name: Elective
+    - code: MA 362
+      name: "Stochastic Processes"
       instructor: Manjunath Krishnapur
       timing: TBA
       venue: TBA
