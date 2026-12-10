@@ -1,4 +1,6 @@
 ---
+# The Venue you wanted has already been booked. Please visit https://math.iisc.ac.in/lecture-hall-calendar.html and change venue accordingly.
+published: false
 speaker: Mikhail Sodin (Tel Aviv University, Tel Aviv, Israel)
 title: "Equivariant Weierstrass theorem"
 date: 18 December, 2026
