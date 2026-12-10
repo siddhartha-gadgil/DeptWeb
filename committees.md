@@ -29,7 +29,6 @@ The present members and chairs are as follows:
 * Subhojoy Gupta (Int PhD coordinator)
 * Purvi Gupta
 * Swarnendu Sil
-* Tirthankar Bhattacharyya (ex-officio)
 
 ---
 
@@ -69,7 +68,6 @@ The present members and chairs are as follows:
 ### Library and Seminar committee
 
 * [Apoorva Khare](https://math.iisc.ac.in/~khare/) (Convenor)
-* Tirthankar Bhattacharyya
 
 ---
 
@@ -84,7 +82,6 @@ The present members and chairs are as follows:
 * Subhojoy Gupta
 * Swarnendu Sil
 * Apoorva Khare
-* Tirthankar Bhattacharyya (ex-officio)
 
 ---
 
