@@ -4,7 +4,7 @@ title: "Equivariant Weierstrass theorem"
 date: 18 December, 2026
 time:  3 – 5 pm (with a 15 minute break in between)
 start_time: 15:00
-venue: LH-5, Mathematics Department
+venue: LH-1, Mathematics Department
 series: "Eigenfunctions Seminar"
 ---
 
