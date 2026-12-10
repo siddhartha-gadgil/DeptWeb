@@ -56,15 +56,6 @@ The present members and chairs are as follows:
 
 ---
 
-### Maintenance committee
-
-* [Tirthankar Bhattacharyya](https://math.iisc.ac.in/~tirtha/) (Convener)
-* G.Bharali
-* Harish Seshadri
-* Abhishek Banerjee
-
----
-
 ### Library and Seminar committee
 
 * [Apoorva Khare](https://math.iisc.ac.in/~khare/) (Convenor)
