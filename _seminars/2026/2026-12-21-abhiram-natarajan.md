@@ -8,7 +8,9 @@ series: "Algebra & Combinatorics Seminar"
 website: https://math.iisc.ac.in/~khare/algcomb26-27.html
 ---
 
-I will begin by discussing how real algebraic geometry can be unpredictable, and why generic topological behaviour can be hard to pin down. I will then talk about how this leads one to study random polynomials, especially the Edelman--Kostlan model. Further, I will introduce the broad framework of o-minimal geometry and discuss some interactions between o-minimal geometry and randomness. Finally, I will discuss some of my recent results on random Pfaffian systems.
+I will begin by discussing how real algebraic geometry can be unpredictable, and why generic topological behaviour can be hard to pin down. I will then talk about how this
+leads one to study random polynomials, especially the Edelman--Kostlan model. Further, I will introduce the broad framework of o-minimal geometry and discuss some
+interactions between o-minimal geometry and randomness. Finally, I will discuss some of my recent results on random Pfaffian systems.
 
 The "trichotomy of dichotomies" is visible in the following three settings:
 1. Two projective plane curves of degrees $d_1$ and $d_2$ can meet transversely in as many as $d_1d_2$ real points. For independent Kostlan curves, the expected number is exactly $\sqrt{d_1d_2}$. This dichotomy is called the square-root law.
