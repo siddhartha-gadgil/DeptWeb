@@ -13,6 +13,8 @@ title: Chair and Committees
 {% endif %}
 {%  endfor %}
 
+The Chair is an ex-officio member of all departmental committees.
+
 ---
 
 ### Course and Degree Programme committees (DCC/DC/UG-DCC)
