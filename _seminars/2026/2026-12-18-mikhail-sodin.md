@@ -15,7 +15,7 @@ My talk will be based on joint work with Slutsky and Wennman (arXiv:2507.12058),
 assigning to each planar non-periodic positive divisor $D$ an entire function $F_D$ such that the divisor of zeroes of $F_D$ is $D$ and  $F_{D-w}(z) = F_D (z+w)$, for
 any complex $w$. Here, Borel measurability cannot be strengthened to continuity.
 
-The two key ingredients are the Runge approximation theorem and the existence of "Borel toasts", which are Borel counterparts of Rokhlintowers from ergodic theory.
+The two key ingredients are the Runge approximation theorem and the existence of "Borel toasts", which are Borel counterparts of Rokhlin towers from ergodic theory.
 We will also discuss quite exotic quantitative properties of that construction.
 
 Curiously, in other instances, equivariant Borel liftings may not exist. For instance, in the above result, non-periodicity cannot be omitted. Another example is the
