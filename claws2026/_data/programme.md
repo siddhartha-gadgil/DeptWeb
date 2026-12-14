@@ -1,7 +1,7 @@
 Time (IST) | 16 December | 17 December | 18 December
 --- | --- | --- | ---
-09:30–10:00 | Registration | Prof. Praveen Chandrashekar, TIFR-CAM, Bengaluru | Prof. Harish Kumar, IIT Delhi / IITD-Abu Dhabi
-10:00–10:30 | Opening Ceremony | Prof. T. Raja Sekhar, IIT Kharagpur | 10:00–10:45 Prof. Rémi Abgrall, University of Zurich, Switzerland (online, from China: 12:30–13:15 CST)
+09:30–10:00 | Registration |  | Prof. Harish Kumar, IIT Delhi / IITD-Abu Dhabi
+10:00–10:30 | Opening Ceremony | Prof. Praveen Chandrashekar, TIFR-CAM, Bengaluru | 10:00–10:45 Prof. Rémi Abgrall, University of Zurich, Switzerland (online)
 10:30–11:00 | Coffee Break | Coffee Break | 10:45–11:00 Coffee Break
 11:00–12:30 | 11:00–11:30 Prof. S. V. Raghuram Rao, IISc Bengaluru<br>11:30–12:00 Prof. S. Baskar, IIT Bombay<br>12:00–12:30 Prof. Aravind Balan, IISc Bengaluru | 11:00–11:30 Prof. Manas R. Sahoo, NISER Bhubaneswar<br>11:30–12:00 Prof. Rajib Dutta, IISER Kolkata<br>12:00–12:30 Prof. Sudarshan Kumar K., IISER Thiruvananthapuram | 11:00–11:30 Dr. Naveen Kumar Garg, IIT Kharagpur<br>11:30–12:00 Prof. Samala Rathan, IIPE, Visakhapatnam<br>12:00–12:30 Dr. Rakesh Kumar, Mahindra University, Hyderabad
 12:30–14:00 | Lunch Break | Lunch Break | Lunch Break

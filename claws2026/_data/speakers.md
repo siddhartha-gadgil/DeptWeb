@@ -20,7 +20,6 @@ Rakesh Kumar | Mahindra University, Hyderabad | rkumar.jpg | https://www.mahindr
 Sudarshan Kumar K. | IISER Thiruvananthapuram | skkumar.jpg | https://maths.iisertvm.ac.in/
 Siddhartha Mishra | ETH Zürich, Switzerland | smishra.jpg | https://math.ethz.ch/sam/the-institute/people/siddhartha-mishra.html
 S. V. Raghuram Rao | Indian Institute of Science, Bengaluru | raghuram-rao.png |
-T. Raja Sekhar | IIT Kharagpur | t-raja-sekhar.png |
 Samala Rathan | IIPE, Visakhapatnam | srathan.jpg | https://iipe.ac.in/faculty_profile_details?id=27
 Manas R. Sahoo | NISER Bhubaneswar | mrsahoo.jpg | https://niser.ac.in/profile/manas
 Jim Thomas | TIFR-CAM, Bengaluru | jthomas.jpg | https://jimthomasedu.github.io/
