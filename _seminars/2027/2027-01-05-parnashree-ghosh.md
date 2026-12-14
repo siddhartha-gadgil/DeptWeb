@@ -1,5 +1,5 @@
 ---
-speaker: Parnashree Ghosh (University of Neuchatel, Switzerland and IISc Mathematics)
+speaker: Parnashree Ghosh (University of Neuchatel, Switzerland)
 title: TBA
 date: 5 Jan, 2027
 time: 4 pm
