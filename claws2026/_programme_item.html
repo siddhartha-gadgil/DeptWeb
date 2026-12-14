@@ -1,0 +1,14 @@
+{%- comment -%} parses one programme item for index.html; needs item, row_time and talk_rows {%- endcomment -%}
+{%- assign item = item | strip -%}
+{%- comment -%} an item may start with its own time, e.g. "11:00–11:30 Prof. A. Name, Place (online)" {%- endcomment -%}
+{%- assign c2 = item | slice: 2 -%}{%- assign c5 = item | slice: 5 -%}
+{%- if c2 == ':' and c5 == '–' -%}{%- assign time = item | slice: 0, 11 -%}{%- assign what = item | slice: 11, 1000 | strip -%}{%- else -%}{%- assign time = row_time -%}{%- assign what = item -%}{%- endif -%}
+{%- assign t = time | split: '–' -%}
+{%- assign start = time | slice: 0, 5 -%}{%- assign end = t[1] | default: '24:00' | strip -%}
+{%- assign online = false -%}{%- if what contains ' (online)' -%}{%- assign online = true -%}{%- assign what = what | remove: ' (online)' -%}{%- endif -%}
+{%- assign parts = what | split: ', ' -%}{%- assign name = parts | first -%}{%- assign place = parts | slice: 1, 100 | join: ', ' -%}
+{%- assign talk = nil -%}
+{%- for row2 in talk_rows -%}{%- assign tc = row2 | split: '|' -%}{%- assign speaker = tc[2] | strip -%}{%- if what contains speaker -%}{%- assign talk = tc -%}{%- break -%}{%- endif -%}{%- endfor -%}
+{%- if talk -%}{%- assign kind = 'talk' -%}{%- assign title = talk[4] | strip -%}{%- assign abstract = talk | slice: 5, 10000 | join: '|' | strip -%}{%- assign slug = talk[2] | strip | slugify: 'latin' -%}
+{%- elsif what contains 'Break' -%}{%- assign kind = 'break' -%}
+{%- else -%}{%- assign kind = 'event' -%}{%- endif -%}

@@ -6,7 +6,10 @@ layout: null
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Conservation Laws | IISc Bangalore</title>
+  <title>Conservation Laws 2026 | Department of Mathematics, IISc</title>
+  <meta name="description" content="Conference on hyperbolic conservation laws, 16–18 December 2026, organised by the Department of Mathematics, Indian Institute of Science, Bengaluru.">
+  <meta property="og:title" content="Conservation Laws 2026, Department of Mathematics, IISc">
+  <meta property="og:description" content="Theory, Numerics, and Scientific Computing. 16–18 December 2026, organised by the Department of Mathematics, Indian Institute of Science, Bengaluru.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
@@ -18,7 +21,7 @@ layout: null
   <div class="nav-container">
     <a href="index.html" class="brand">
       <img src="assets/img/iisc-seal.png" alt="IISc Seal">
-      <span>Conservation Laws</span>
+      <span>Conservation Laws<small>Department of Mathematics, IISc</small></span>
     </a>
     <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu" aria-controls="nav-links" aria-expanded="false">☰</button>
     <nav class="nav-links" id="nav-links">
@@ -42,14 +45,16 @@ layout: null
 <main class="page">
   <section id="home">
     <div class="hero">
+      <p class="host">Department of Mathematics<span>Indian Institute of Science, Bengaluru</span></p>
       <h1>Conservation Laws</h1>
       <p class="subtitle">Theory, Numerics, and Scientific Computing</p>
+      <a id="live" class="live" href="#programme" hidden></a>
     </div>
     <div class="grid-2">
       <div class="card text-center">
         <span class="label">Dates & Venue</span>
         <span class="emphasis">16th–18th December, 2026</span>
-        <p>Seminar Hall 102, Department of Computational and Data Sciences (CDS), IISc, Bengaluru</p>
+        <p><a href="https://maps.google.com/?q=Department+of+Computational+and+Data+Sciences,+IISc,+Bengaluru" target="_blank">Seminar Hall 102, Department of Computational and Data Sciences (CDS), IISc, Bengaluru</a></p>
       </div>
       <div class="card">
         <span class="label">Conference Goal</span>
@@ -103,47 +108,77 @@ layout: null
 
   <section id="programme">
     <div class="hero"><h2>Programme</h2></div>
+    <div class="programme-bar">
+      <p>The schedule is tentative.</p>
+      <a href="assets/programme.pdf" download="Conservation-Laws-2026-programme.pdf" aria-label="Download the programme as PDF"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v8.5M4.5 6.5 8 10l3.5-3.5M2.5 14h11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> PDF</a>
+      <a href="assets/programme.jpg" download="Conservation-Laws-2026-programme.jpg" aria-label="Download the programme as JPEG"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v8.5M4.5 6.5 8 10l3.5-3.5M2.5 14h11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> JPEG</a>
+    </div>
     {% capture programme_text %}{% include_relative _data/programme.md %}{% endcapture %}
     {% assign programme_rows = programme_text | strip | split: nl | slice: 2, 10000 | where_exp: 'row', "row contains '|'" %}
-    <div class="schedule-scroll">
-      <table class="conference-table">
-        <thead><tr><th class="time-column" scope="col">Time (IST)</th><th scope="col">Wed 16 Dec</th><th scope="col">Thu 17 Dec</th><th scope="col">Fri 18 Dec</th></tr></thead>
-        <tbody>
-          {% for row in programme_rows %}
-          {% assign cells = row | split: '|' %}
-          {% assign row_time = cells[0] | strip | escape %}
-          <tr>
-            <th class="schedule-time" scope="row">{{ row_time }}</th>
-            {% for i in (1..3) %}
-            {% assign cell = cells[i] | strip %}
-            {% if cell == '' %}<td></td>{% continue %}{% endif %}
-            <td{% if cell contains 'Break' %} class="break-cell"{% endif %}>
-              {% assign items = cell | split: '<br>' %}
-              {% for item in items %}
-              {% assign item = item | strip %}
-              {% comment %} an item may start with its own time, e.g. "11:00–11:30 Prof. A. Name, Place (online)" {% endcomment %}
-              {% assign c2 = item | slice: 2 %}{% assign c5 = item | slice: 5 %}
-              {% if c2 == ':' and c5 == '–' %}{% assign time = item | slice: 0, 11 %}{% assign what = item | slice: 11, 1000 | strip %}{% else %}{% assign time = '' %}{% assign what = item %}{% endif %}
-              {% assign online = false %}{% if what contains ' (online)' %}{% assign online = true %}{% assign what = what | remove: ' (online)' %}{% endif %}
-              {% assign parts = what | split: ', ' %}
-              {% assign who = parts | first | escape %}
-              {% assign where = parts | slice: 1, 100 | join: ', ' | escape %}
-              {% for talk in talk_rows %}{% assign t = talk | split: '|' %}{% assign speaker = t[2] | strip | escape %}{% if who contains speaker %}{% capture link %}<a href="#talk-{{ speaker | slugify: 'latin' }}">{{ speaker }}</a>{% endcapture %}{% assign who = who | replace: speaker, link %}{% break %}{% endif %}{% endfor %}
-              <p class="slot">{% if time == '' %}<span class="slot-time row-time">{{ row_time }}</span>{% else %}<span class="slot-time">{{ time }}</span>{% endif %}<span>{{ who }}{% if where != '' %}<small>{{ where }}{% if online %}&nbsp;·&nbsp;online{% endif %}</small>{% endif %}</span></p>
-              {% endfor %}
-            </td>
-            {% endfor %}
-          </tr>
+    {% assign days = '2026-12-16,2026-12-17,2026-12-18' | split: ',' %}
+    {% comment %} every start and end time is a line between two rows of the table {% endcomment %}
+    {% assign lines = '' %}
+    {% for row in programme_rows %}{% assign cells = row | split: '|' %}{% assign row_time = cells[0] | strip %}{% for d in (1..3) %}{% assign items = cells[d] | strip | split: '<br>' %}{% for item in items %}{% include_relative _programme_item.html %}{% assign lines = lines | append: start | append: ',' | append: end | append: ',' %}{% endfor %}{% endfor %}{% endfor %}
+    {% assign lines = lines | split: ',' | uniq | sort %}
+    {% comment %} where each item sits: first and last row, first and last day, and where to find it again {% endcomment %}
+    {% assign recs = '' %}
+    {% for row in programme_rows %}{% assign ri = forloop.index0 %}{% assign cells = row | split: '|' %}{% assign row_time = cells[0] | strip %}{% for d in (1..3) %}{% assign cell = cells[d] | strip %}{% if cell == '' %}{% continue %}{% endif %}{% assign left = d | minus: 1 %}{% assign left_cell = cells[left] | strip %}{% if d > 1 and left_cell == cell %}{% continue %}{% endif %}{% comment %} the same thing on neighbouring days is one wide cell {% endcomment %}{% assign span_to = d %}{% assign right = d | plus: 1 %}{% for e in (right..3) %}{% assign other = cells[e] | strip %}{% if other == cell %}{% assign span_to = e %}{% else %}{% break %}{% endif %}{% endfor %}{% assign items = cell | split: '<br>' %}{% for item in items %}{% assign ii = forloop.index0 %}{% include_relative _programme_item.html %}{% for line in lines %}{% if line == start %}{% assign from_line = forloop.index %}{% endif %}{% if line == end %}{% assign to_line = forloop.index %}{% endif %}{% endfor %}{% capture rec %}{{ from_line }}~{{ to_line }}~{{ d }}~{{ span_to }}~{{ ri }}~{{ ii }};{% endcapture %}{% assign recs = recs | append: rec %}{% endfor %}{% endfor %}{% endfor %}
+    {% assign recs = recs | split: ';' %}
+
+    <table class="glance">
+      <caption class="visually-hidden">Programme, 16 to 18 December 2026, times in IST</caption>
+      <colgroup><col>{% for day in days %}<col data-day="{{ day }}">{% endfor %}</colgroup>
+      <thead><tr><th scope="col">Time<small>IST</small></th>{% for day in days %}<th scope="col" data-day="{{ day }}">{{ day | date: '%A' }}<small>{{ day | date: '%-d %B' }}</small></th>{% endfor %}</tr></thead>
+      <tbody>
+        {% for line in lines %}
+        {% if forloop.last %}{% break %}{% endif %}
+        {% assign r = forloop.index %}{% assign row_end = lines[r] %}
+        {% assign busy = false %}
+        {% for rec in recs %}{% assign f = rec | split: '~' %}{% assign f0 = f[0] | plus: 0 %}{% assign f1 = f[1] | plus: 0 %}{% if f0 <= r and r < f1 %}{% assign busy = true %}{% break %}{% endif %}{% endfor %}
+        {% unless busy %}{% continue %}{% endunless %}
+        <tr>
+          <th scope="row">{{ line }}{% if row_end == '24:00' %}<span> onwards</span>{% else %}<span>–{{ row_end }}</span>{% endif %}</th>
+          {% assign skip_to = 0 %}
+          {% for d in (1..3) %}
+          {% if d <= skip_to %}{% continue %}{% endif %}
+          {% assign found = '' %}{% assign covered = false %}
+          {% for rec in recs %}{% assign f = rec | split: '~' %}{% assign f0 = f[0] | plus: 0 %}{% assign f1 = f[1] | plus: 0 %}{% assign f2 = f[2] | plus: 0 %}{% assign f3 = f[3] | plus: 0 %}{% if f2 <= d and d <= f3 %}{% if f0 == r and f2 == d %}{% assign found = rec %}{% break %}{% elsif f0 < r and r < f1 %}{% assign covered = true %}{% break %}{% endif %}{% endif %}{% endfor %}
+          {% if found != '' %}
+          {% assign f = found | split: '~' %}{% assign f0 = f[0] | plus: 0 %}{% assign f1 = f[1] | plus: 0 %}{% assign f3 = f[3] | plus: 0 %}{% assign ri = f[4] | plus: 0 %}{% assign ii = f[5] | plus: 0 %}
+          {% assign rows_spanned = f1 | minus: f0 %}{% assign cols_spanned = f3 | minus: d | plus: 1 %}{% assign skip_to = f3 %}
+          {% capture cell_days %}{% for k in (d..f3) %}{% assign kk = k | minus: 1 %}{{ days[kk] }}{% unless forloop.last %},{% endunless %}{% endfor %}{% endcapture %}
+          {% assign cells = programme_rows[ri] | split: '|' %}{% assign row_time = cells[0] | strip %}{% assign items = cells[d] | strip | split: '<br>' %}{% assign item = items[ii] %}{% include_relative _programme_item.html %}
+          <td class="{{ kind }}"{% if rows_spanned > 1 %} rowspan="{{ rows_spanned }}"{% endif %}{% if cols_spanned > 1 %} colspan="{{ cols_spanned }}"{% endif %} data-days="{{ cell_days }}" data-start="{{ start }}" data-end="{{ end }}">
+            {% if kind == 'talk' %}
+            {% assign speaker = talk[2] | strip %}{% assign photo = '' %}
+            {% for s in speaker_rows %}{% assign sc = s | split: '|' %}{% assign sn = sc[0] | strip %}{% if sn == speaker %}{% assign photo = sc[2] | strip %}{% break %}{% endif %}{% endfor %}
+            <a href="#talk-{{ slug }}"><span class="who">{% if photo != '' %}<img src="assets/img/speakers/{{ photo }}" alt="" loading="lazy">{% endif %}<span><strong>{{ name | escape }}</strong><small><span class="place">{{ place | escape }}{% if online %} · {% endif %}</span>{% if online %}online{% endif %}</small></span></span><span class="what">{{ title | escape }}</span></a>
+            {% else %}{{ what | escape }}{% endif %}
+          </td>
+          {% elsif covered %}{% else %}<td></td>{% endif %}
           {% endfor %}
-        </tbody>
-      </table>
-    </div>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
   </section>
 
   <section id="talks">
     <div class="hero"><h2>Talks</h2></div>
     <div id="talks-carousel" class="talks expanded" role="region" aria-roledescription="carousel" aria-label="Talk titles and abstracts" tabindex="0">
       <div class="talks-toolbar"><button type="button" id="talks-toggle" class="talks-toggle" hidden>View all {{ talk_rows.size }} talks</button></div>
+      <div class="talks-nav">
+        <button type="button" id="talks-prev" aria-label="Previous talk">&#8249;</button>
+        <span id="talks-counter" aria-live="polite"></span>
+        <div class="talk-dots">
+          {% assign day = '' %}
+          {% for row in talk_rows %}{% assign cells = row | split: '|' %}{% assign date = cells[0] | strip %}
+          {% if date != day %}{% unless forloop.first %}</span>{% endunless %}<span class="talk-dots-day"><span>{{ date | date: '%a %-d' }}</span>{% assign day = date %}{% endif %}
+          <button type="button" tabindex="-1" aria-label="Talk {{ forloop.index }}: {{ cells[2] | strip | escape }}"></button>
+          {% if forloop.last %}</span>{% endif %}{% endfor %}
+        </div>
+        <button type="button" id="talks-next" aria-label="Next talk">&#8250;</button>
+      </div>
       <div class="talk-track">
         {% for row in talk_rows %}
         {% assign cells = row | split: '|' %}
@@ -152,7 +187,7 @@ layout: null
         {% assign affiliation = '' %}{% assign photo = '' %}
         {% for s in speaker_rows %}{% assign sc = s | split: '|' %}{% assign sn = sc[0] | strip %}{% if sn == speaker %}{% assign affiliation = sc[1] | strip %}{% assign photo = sc[2] | strip %}{% endif %}{% endfor %}
         {% assign words = speaker | split: ' ' %}
-        <article id="talk-{{ speaker | slugify: 'latin' }}" class="talk-card" data-speaker="{{ speaker | escape }}" aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ talk_rows.size }}">
+        <article id="talk-{{ speaker | slugify: 'latin' }}" class="talk-card" data-day="{{ cells[0] | strip }}" data-speaker="{{ speaker | escape }}" aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ talk_rows.size }}">
           <div class="talk-when">
             <span class="talk-day">{{ cells[0] | strip | date: '%a' }}</span>
             <span class="talk-date">{{ cells[0] | strip | date: '%-d' }}</span>
@@ -169,18 +204,6 @@ layout: null
           </div>
         </article>
         {% endfor %}
-      </div>
-      <div class="talks-nav">
-        <button type="button" id="talks-prev" aria-label="Previous talk">&#8249;</button>
-        <span id="talks-counter" aria-live="polite"></span>
-        <button type="button" id="talks-next" aria-label="Next talk">&#8250;</button>
-      </div>
-      <div class="talk-dots">
-        {% assign day = '' %}
-        {% for row in talk_rows %}{% assign cells = row | split: '|' %}{% assign date = cells[0] | strip %}
-        {% if date != day %}{% unless forloop.first %}</span>{% endunless %}<span class="talk-dots-day"><span>{{ date | date: '%a %-d' }}</span>{% assign day = date %}{% endif %}
-        <button type="button" tabindex="-1" aria-label="Talk {{ forloop.index }}: {{ cells[2] | strip | escape }}"></button>
-        {% if forloop.last %}</span>{% endif %}{% endfor %}
       </div>
     </div>
   </section>

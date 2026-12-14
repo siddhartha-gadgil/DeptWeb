@@ -80,6 +80,63 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  // Programme: live markers (over, now, up next) on the table and the now/next line under the title; kept current every 30s.
+  const istClock = () => new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 16); // e.g. 2026-12-16T11:05
+  const istNow = istClock();
+  const glance = document.querySelector('.glance');
+  const timed = Array.from(glance.querySelectorAll('td[data-start]'));
+  // one item per cell per day, in time order; a cell merged across days is there once for each
+  const items = timed.flatMap(td => td.dataset.days.split(',').map(day => ({
+    td, day, start: `${day}T${td.dataset.start}`, end: `${day}T${td.dataset.end}`,
+  }))).sort((a, b) => (a.start < b.start ? -1 : 1));
+  const live = document.getElementById('live');
+  const liveRow = (label, item, meta) => {
+    const row = document.createElement('span');
+    row.className = 'live-row';
+    const b = document.createElement('b');
+    b.textContent = label;
+    const main = document.createElement('span');
+    const name = item.td.querySelector('strong');
+    if (name) {
+      const title = item.td.querySelector('.what').textContent;
+      main.append(name.cloneNode(true), title.includes('to be announced') ? '' : ` ${title}`);
+    } else main.textContent = item.td.textContent.trim();
+    const time = document.createElement('small');
+    time.textContent = meta;
+    row.append(b, main, time);
+    return row;
+  };
+  const markLive = () => {
+    const now = istClock();
+    const today = now.slice(0, 10);
+    const running = now >= `${items[0].day}T00:00` && now < items[items.length - 1].end;
+    const current = running && items.find(item => item.start <= now && now < item.end);
+    const next = running && items.find(item => item.start > now && !item.td.classList.contains('break'));
+    timed.forEach(td => {
+      const own = items.filter(item => item.td === td);
+      const oneDay = own.length === 1; // a cell across several days only fades once all are over
+      td.classList.toggle('done', own[own.length - 1].end <= now);
+      td.classList.toggle('now', oneDay && own[0] === current);
+      td.classList.toggle('next', oneDay && own[0] === next);
+    });
+    glance.querySelectorAll('[data-day]').forEach(el => el.classList.toggle('today', el.dataset.day === today));
+
+    live.hidden = !running;
+    live.replaceChildren();
+    if (current) {
+      const row = liveRow('Now', current, current.td.dataset.end === '24:00' ? '' : `until ${current.td.dataset.end}`);
+      row.querySelector('b').insertAdjacentHTML('afterbegin', '<i class="live-dot" aria-hidden="true"></i>');
+      live.append(row);
+    }
+    if (next) {
+      const minutes = Math.round((Date.parse(`${next.start}:00+05:30`) - Date.now()) / 60e3);
+      const day = next.day === today ? '' : `${new Date(next.day).toLocaleDateString('en-GB', { weekday: 'short', timeZone: 'UTC' })} `;
+      live.append(liveRow('Next', next, `${day}${next.td.dataset.start}${minutes < 60 ? ` · in ${minutes} min` : ''}`));
+    }
+  };
+  markLive();
+  window.setInterval(markLive, 30e3);
+
   // Search the page's people, talks, programme and main sections.
   const siteSearch = document.getElementById('site-search-input');
   const searchResults = document.getElementById('site-search-results');
@@ -98,9 +155,11 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('#participant-list li').forEach(item => {
     addEntry(item, item.querySelector('strong').textContent.trim(), 'Participant', item.textContent);
   });
-  document.querySelectorAll('#programme tbody td').forEach(cell => {
-    const label = cell.textContent.replace(/\s+/g, ' ').trim();
-    addEntry(cell, label, 'Programme', label);
+  timed.forEach(td => {
+    const days = td.dataset.days.split(',').map(day => new Date(day).toLocaleDateString('en-GB', { weekday: 'long', timeZone: 'UTC' }));
+    const time = td.dataset.end === '24:00' ? `${td.dataset.start} onwards` : `${td.dataset.start}–${td.dataset.end}`;
+    const label = td.querySelector('strong')?.textContent || td.textContent.trim();
+    addEntry(td, label, `Programme · ${days[0]}${days.length > 1 ? `–${days[days.length - 1]}` : ''} ${time}`, td.innerText);
   });
   document.querySelectorAll('main section[id]').forEach(section => {
     addEntry(section, section.querySelector('h1, h2')?.textContent.trim() || section.id, 'Section', section.textContent);
@@ -175,10 +234,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const isList = () => talksBox.classList.contains('expanded');
   let current = 0;
 
-  const show = (index) => {
+  const show = (index, animate = true) => {
     const n = cards.length;
-    current = (index + n) % n;
     const list = isList();
+    const moving = animate && !list && !reducedMotion.matches && cards.some(card => card.classList.contains('active'));
+    const from = track.offsetHeight;
+    track.style.height = '';
+    track.classList.toggle('instant', !animate);
+    current = (index + n) % n;
     cards.forEach((card, i) => {
       card.classList.toggle('active', !list && i === current);
       card.classList.toggle('prev', !list && n > 2 && i === (current - 1 + n) % n);
@@ -187,7 +250,18 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     dots.forEach((dot, i) => dot.setAttribute('aria-current', String(i === current)));
     counter.textContent = `${current + 1} / ${n}`;
+    // the track takes the new card's height; ease into it rather than jump
+    const to = track.offsetHeight;
+    track.classList.remove('instant');
+    if (moving && to !== from) {
+      track.style.height = `${from}px`;
+      track.getBoundingClientRect(); // start from the old height
+      track.style.height = `${to}px`;
+    }
   };
+  track.addEventListener('transitionend', event => {
+    if (event.target === track) track.style.height = '';
+  });
 
   talksBox.classList.remove('expanded');
   toggle.hidden = false;
@@ -226,15 +300,18 @@ document.addEventListener('DOMContentLoaded', () => {
   track.addEventListener('pointercancel', () => { swipeX = null; });
 
   // Links to #talk-… (speaker grid, programme, search, shared URLs) open that talk.
+  // no animation here: the browser scrolls to the card and should find it in place, not mid-flight
   const openFromHash = (hash) => {
     const index = cards.findIndex(card => `#${card.id}` === hash);
-    if (index >= 0) show(index);
+    if (index >= 0) show(index, false);
   };
   document.addEventListener('click', event => {
     const link = event.target.closest('a[href^="#talk-"]');
     if (link) openFromHash(link.getAttribute('href'));
   });
   window.addEventListener('hashchange', () => openFromHash(location.hash));
-  show(0);
+  // start on the talk running now or next; before and after the conference that is the first one
+  const upcoming = cards.findIndex(card => `${card.dataset.day}T${card.querySelector('.talk-time').textContent.slice(-5)}` > istNow);
+  show(Math.max(upcoming, 0));
   openFromHash(location.hash);
 });
