@@ -2,7 +2,7 @@
 speaker: Abhiram Natarajan (Mathematics Institute, University of Warwick, UK)
 title: "A Trichotomy of Dichotomies: Randomness in Real Algebraic, O-minimal, and Pfaffian Geometry"
 date: 21 Dec, 2026
-time: 3:30 pm
+time: 4 pm
 venue:  LH-1, Mathematics Department
 series: "Algebra & Combinatorics Seminar"
 website: https://math.iisc.ac.in/~khare/algcomb26-27.html
