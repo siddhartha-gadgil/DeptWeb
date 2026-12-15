@@ -3,7 +3,7 @@ speaker: Jitendra Rathore (University of California Santa Barbara, USA)
 title: "Zero cycles, unramified cohomology and Brauer–Manin Pairing"
 date: 15 Dec, 2026
 time: 4 pm
-venue:  LH-1, Mathematics Department
+venue:  Hybrid - Microsoft Teams (online) and LH-1, Department of Mathematics
 series: "Algebra & Combinatorics Seminar"
 website: https://math.iisc.ac.in/~khare/algcomb26-27.html
 ---
