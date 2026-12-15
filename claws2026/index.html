@@ -116,46 +116,29 @@ layout: null
     {% capture programme_text %}{% include_relative _data/programme.md %}{% endcapture %}
     {% assign programme_rows = programme_text | strip | split: nl | slice: 2, 10000 | where_exp: 'row', "row contains '|'" %}
     {% assign days = '2026-12-16,2026-12-17,2026-12-18' | split: ',' %}
-    {% comment %} every start and end time is a line between two rows of the table {% endcomment %}
-    {% assign lines = '' %}
-    {% for row in programme_rows %}{% assign cells = row | split: '|' %}{% assign row_time = cells[0] | strip %}{% for d in (1..3) %}{% assign items = cells[d] | strip | split: '<br>' %}{% for item in items %}{% include_relative _programme_item.html %}{% assign lines = lines | append: start | append: ',' | append: end | append: ',' %}{% endfor %}{% endfor %}{% endfor %}
-    {% assign lines = lines | split: ',' | uniq | sort %}
-    {% comment %} where each item sits: first and last row, first and last day, and where to find it again {% endcomment %}
-    {% assign recs = '' %}
-    {% for row in programme_rows %}{% assign ri = forloop.index0 %}{% assign cells = row | split: '|' %}{% assign row_time = cells[0] | strip %}{% for d in (1..3) %}{% assign cell = cells[d] | strip %}{% if cell == '' %}{% continue %}{% endif %}{% assign left = d | minus: 1 %}{% assign left_cell = cells[left] | strip %}{% if d > 1 and left_cell == cell %}{% continue %}{% endif %}{% comment %} the same thing on neighbouring days is one wide cell {% endcomment %}{% assign span_to = d %}{% assign right = d | plus: 1 %}{% for e in (right..3) %}{% assign other = cells[e] | strip %}{% if other == cell %}{% assign span_to = e %}{% else %}{% break %}{% endif %}{% endfor %}{% assign items = cell | split: '<br>' %}{% for item in items %}{% assign ii = forloop.index0 %}{% include_relative _programme_item.html %}{% for line in lines %}{% if line == start %}{% assign from_line = forloop.index %}{% endif %}{% if line == end %}{% assign to_line = forloop.index %}{% endif %}{% endfor %}{% capture rec %}{{ from_line }}~{{ to_line }}~{{ d }}~{{ span_to }}~{{ ri }}~{{ ii }};{% endcapture %}{% assign recs = recs | append: rec %}{% endfor %}{% endfor %}{% endfor %}
-    {% assign recs = recs | split: ';' %}
 
     <table class="glance">
       <caption class="visually-hidden">Programme, 16 to 18 December 2026, times in IST</caption>
       <colgroup><col>{% for day in days %}<col data-day="{{ day }}">{% endfor %}</colgroup>
       <thead><tr><th scope="col">Time<small>IST</small></th>{% for day in days %}<th scope="col" data-day="{{ day }}">{{ day | date: '%A' }}<small>{{ day | date: '%-d %B' }}</small></th>{% endfor %}</tr></thead>
       <tbody>
-        {% for line in lines %}
-        {% if forloop.last %}{% break %}{% endif %}
-        {% assign r = forloop.index %}{% assign row_end = lines[r] %}
-        {% assign busy = false %}
-        {% for rec in recs %}{% assign f = rec | split: '~' %}{% assign f0 = f[0] | plus: 0 %}{% assign f1 = f[1] | plus: 0 %}{% if f0 <= r and r < f1 %}{% assign busy = true %}{% break %}{% endif %}{% endfor %}
-        {% unless busy %}{% continue %}{% endunless %}
+        {% for row in programme_rows %}
+        {% assign cells = row | split: '|' %}{% assign row_time = cells[0] | strip %}
+        {% comment %} if the days keep different times in this row, each cell shows its own {% endcomment %}
+        {% assign own_times = false %}
+        {% for day in days %}{% assign d = forloop.index %}{% assign item = cells[d] | strip %}{% if item == '' %}{% continue %}{% endif %}{% include_relative _programme_item.html %}{% if time != row_time %}{% assign own_times = true %}{% endif %}{% endfor %}
         <tr>
-          <th scope="row">{{ line }}{% if row_end == '24:00' %}<span> onwards</span>{% else %}<span>–{{ row_end }}</span>{% endif %}</th>
-          {% assign skip_to = 0 %}
-          {% for d in (1..3) %}
-          {% if d <= skip_to %}{% continue %}{% endif %}
-          {% assign found = '' %}{% assign covered = false %}
-          {% for rec in recs %}{% assign f = rec | split: '~' %}{% assign f0 = f[0] | plus: 0 %}{% assign f1 = f[1] | plus: 0 %}{% assign f2 = f[2] | plus: 0 %}{% assign f3 = f[3] | plus: 0 %}{% if f2 <= d and d <= f3 %}{% if f0 == r and f2 == d %}{% assign found = rec %}{% break %}{% elsif f0 < r and r < f1 %}{% assign covered = true %}{% break %}{% endif %}{% endif %}{% endfor %}
-          {% if found != '' %}
-          {% assign f = found | split: '~' %}{% assign f0 = f[0] | plus: 0 %}{% assign f1 = f[1] | plus: 0 %}{% assign f3 = f[3] | plus: 0 %}{% assign ri = f[4] | plus: 0 %}{% assign ii = f[5] | plus: 0 %}
-          {% assign rows_spanned = f1 | minus: f0 %}{% assign cols_spanned = f3 | minus: d | plus: 1 %}{% assign skip_to = f3 %}
-          {% capture cell_days %}{% for k in (d..f3) %}{% assign kk = k | minus: 1 %}{{ days[kk] }}{% unless forloop.last %},{% endunless %}{% endfor %}{% endcapture %}
-          {% assign cells = programme_rows[ri] | split: '|' %}{% assign row_time = cells[0] | strip %}{% assign items = cells[d] | strip | split: '<br>' %}{% assign item = items[ii] %}{% include_relative _programme_item.html %}
-          <td class="{{ kind }}"{% if rows_spanned > 1 %} rowspan="{{ rows_spanned }}"{% endif %}{% if cols_spanned > 1 %} colspan="{{ cols_spanned }}"{% endif %} data-days="{{ cell_days }}" data-start="{{ start }}" data-end="{{ end }}">
+          <th scope="row">{{ row_time | slice: 0, 5 }}<span>{{ row_time | slice: 5, 20 }}</span></th>
+          {% for day in days %}{% assign d = forloop.index %}{% assign item = cells[d] | strip %}
+          {% if item == '' %}<td></td>{% continue %}{% endif %}
+          {% include_relative _programme_item.html %}
+          <td class="{{ kind }}" data-days="{{ day }}" data-start="{{ start }}" data-end="{{ end }}">
             {% if kind == 'talk' %}
             {% assign speaker = talk[2] | strip %}{% assign photo = '' %}
             {% for s in speaker_rows %}{% assign sc = s | split: '|' %}{% assign sn = sc[0] | strip %}{% if sn == speaker %}{% assign photo = sc[2] | strip %}{% break %}{% endif %}{% endfor %}
-            <a href="#talk-{{ slug }}"><span class="who">{% if photo != '' %}<img src="assets/img/speakers/{{ photo }}" alt="" loading="lazy">{% endif %}<span><strong>{{ name | escape }}</strong><small><span class="place">{{ place | escape }}{% if online %} · {% endif %}</span>{% if online %}online{% endif %}</small></span></span><span class="what">{{ title | escape }}</span></a>
-            {% else %}{{ what | escape }}{% endif %}
+            <a href="#talk-{{ slug }}">{% if own_times %}<time>{{ time }}</time>{% endif %}<span class="who">{% if photo != '' %}<img src="assets/img/speakers/{{ photo }}" alt="" loading="lazy">{% endif %}<span><strong>{{ name | escape }}</strong><small><span class="place">{{ place | escape }}{% if online %} · {% endif %}</span>{% if online %}online{% endif %}</small></span></span><span class="what">{{ title | escape }}</span></a>
+            {% else %}{% if own_times %}<time>{{ time }}</time> {% endif %}{{ what | escape }}{% endif %}
           </td>
-          {% elsif covered %}{% else %}<td></td>{% endif %}
           {% endfor %}
         </tr>
         {% endfor %}

@@ -100,7 +100,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (name) {
       const title = item.td.querySelector('.what').textContent;
       main.append(name.cloneNode(true), title.includes('to be announced') ? '' : ` ${title}`);
-    } else main.textContent = item.td.textContent.trim();
+    } else main.textContent = item.td.lastChild.textContent.trim(); // the text after the cell's time
     const time = document.createElement('small');
     time.textContent = meta;
     row.append(b, main, time);
@@ -158,7 +158,7 @@ document.addEventListener('DOMContentLoaded', () => {
   timed.forEach(td => {
     const days = td.dataset.days.split(',').map(day => new Date(day).toLocaleDateString('en-GB', { weekday: 'long', timeZone: 'UTC' }));
     const time = td.dataset.end === '24:00' ? `${td.dataset.start} onwards` : `${td.dataset.start}–${td.dataset.end}`;
-    const label = td.querySelector('strong')?.textContent || td.textContent.trim();
+    const label = td.querySelector('strong')?.textContent || td.lastChild.textContent.trim();
     addEntry(td, label, `Programme · ${days[0]}${days.length > 1 ? `–${days[days.length - 1]}` : ''} ${time}`, td.innerText);
   });
   document.querySelectorAll('main section[id]').forEach(section => {

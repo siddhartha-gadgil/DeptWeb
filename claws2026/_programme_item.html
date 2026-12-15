@@ -10,5 +10,5 @@
 {%- assign talk = nil -%}
 {%- for row2 in talk_rows -%}{%- assign tc = row2 | split: '|' -%}{%- assign speaker = tc[2] | strip -%}{%- if what contains speaker -%}{%- assign talk = tc -%}{%- break -%}{%- endif -%}{%- endfor -%}
 {%- if talk -%}{%- assign kind = 'talk' -%}{%- assign title = talk[4] | strip -%}{%- assign abstract = talk | slice: 5, 10000 | join: '|' | strip -%}{%- assign slug = talk[2] | strip | slugify: 'latin' -%}
-{%- elsif what contains 'Break' -%}{%- assign kind = 'break' -%}
+{%- elsif what contains 'Break' or what contains ' break' -%}{%- assign kind = 'break' -%}
 {%- else -%}{%- assign kind = 'event' -%}{%- endif -%}
