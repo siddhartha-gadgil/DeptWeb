@@ -15,11 +15,11 @@ Helge Holden | NTNU, Trondheim, Norway | hholden.jpg | https://www.ntnu.edu/empl
 Animesh Jana | HRI, Prayagraj | ajana.jpg | https://sites.google.com/view/animesh-jana/home
 Stéphane Junca | Université Côte d'Azur, France | stephane-junca.png |
 Konduri Aditya | Indian Institute of Science, Bengaluru | konduri-aditya.png |
-Harish Kumar | IIT Delhi / IITD-Abu Dhabi | hkumar.jpg | https://hkkaushik.github.io/
+Harish Kumar | IITD-Abu Dhabi | hkumar.jpg | https://hkkaushik.github.io/
 Rakesh Kumar | Mahindra University, Hyderabad | rkumar.jpg | https://www.mahindrauniversity.edu.in/faculty/rakesh-kumar/
 Sudarshan Kumar K. | IISER Thiruvananthapuram | skkumar.jpg | https://maths.iisertvm.ac.in/
 Siddhartha Mishra | ETH Zürich, Switzerland | smishra.jpg | https://math.ethz.ch/sam/the-institute/people/siddhartha-mishra.html
-S. V. Raghuram Rao | Indian Institute of Science, Bengaluru | raghuram-rao.png |
+S. V. Raghurama Rao | Indian Institute of Science, Bengaluru | raghuram-rao.png |
 Samala Rathan | IIPE, Visakhapatnam | srathan.jpg | https://iipe.ac.in/faculty_profile_details?id=27
 Manas R. Sahoo | NISER Bhubaneswar | mrsahoo.jpg | https://niser.ac.in/profile/manas
 Jim Thomas | TIFR-CAM, Bengaluru | jthomas.jpg | https://jimthomasedu.github.io/
