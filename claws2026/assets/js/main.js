@@ -23,6 +23,11 @@ document.addEventListener('DOMContentLoaded', () => {
   menuToggle.addEventListener('click', () => setMenu(!nav.classList.contains('active')));
   nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
 
+  // "New" stickers in the menu show until their data-until date (IST)
+  document.querySelectorAll('[data-until]').forEach(el => {
+    el.hidden = Date.now() >= Date.parse(`${el.dataset.until}T00:00:00+05:30`);
+  });
+
   // Participant search
   const searchInput = document.getElementById('participant-search');
   const participantList = document.getElementById('participant-list');
@@ -32,30 +37,11 @@ document.addEventListener('DOMContentLoaded', () => {
       const query = searchInput.value.toLowerCase();
       let visible = 0;
       participants.forEach(li => {
-        li.hidden = !li.textContent.toLowerCase().includes(query);
+        li.hidden = !li.firstElementChild.textContent.toLowerCase().includes(query);
         if (!li.hidden) visible += 1;
       });
       document.getElementById('participant-empty').hidden = visible !== 0;
     });
-  }
-
-  // Certificate search: names show once two letters are typed; dots and spaces don't matter
-  const certInput = document.getElementById('certificate-search');
-  const certList = document.getElementById('certificate-list');
-  if (certInput && certList) {
-    const squash = text => text.toLowerCase().replace(/[^a-z0-9]/g, '');
-    const certs = Array.from(certList.children);
-    const filterCerts = () => {
-      const query = squash(certInput.value);
-      let visible = 0;
-      certs.forEach(li => {
-        li.hidden = query.length < 2 || !squash(li.textContent).includes(query);
-        if (!li.hidden) visible += 1;
-      });
-      document.getElementById('certificate-empty').hidden = visible !== 0 || query.length < 2;
-    };
-    certInput.addEventListener('input', filterCerts);
-    filterCerts();
   }
 
   // Rotate the short preview while the full list is closed.
@@ -84,6 +70,8 @@ document.addEventListener('DOMContentLoaded', () => {
     participantDetails.addEventListener('toggle', () => {
       participantPreview.hidden = participantDetails.open;
     });
+    document.querySelectorAll('a[href="#participants"]').forEach(link => link.addEventListener('click', () => { participantDetails.open = true; }));
+    if (location.hash === '#participants') participantDetails.open = true;
     if (people.length > 3) {
       window.setInterval(() => {
         if (participantDetails.open || reducedMotion.matches || document.hidden) return;
@@ -172,7 +160,7 @@ document.addEventListener('DOMContentLoaded', () => {
     addEntry(card, card.querySelector('.talk-title').textContent.trim(), `Talk · ${card.dataset.speaker}`, card.textContent);
   });
   document.querySelectorAll('#participant-list li').forEach(item => {
-    addEntry(item, item.querySelector('strong').textContent.trim(), 'Participant', item.textContent);
+    addEntry(item, item.querySelector('strong').textContent.trim(), 'Participant', item.firstElementChild.textContent);
   });
   timed.forEach(td => {
     const days = td.dataset.days.split(',').map(day => new Date(day).toLocaleDateString('en-GB', { weekday: 'long', timeZone: 'UTC' }));
