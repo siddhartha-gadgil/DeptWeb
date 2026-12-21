@@ -19,4 +19,4 @@ quivers, trees, forests, and Dyck paths, and we will see how one can uncover ins
 how we can extend these results to computing the Gorenstein dimension of the stable Auslander algebras of Nakayama algebras, which are certain related algebras arising in
 Auslander-Reiten theory.
 
-No background in homological algebra or representation theory is assumed in this talk. All concepts will be introduced from a combinatorial viewpoint. (This talk is based on the paper (https://arxiv.org/abs/2611.14057)[https://arxiv.org/abs/2611.14057].)
+No background in homological algebra or representation theory is assumed in this talk. All concepts will be introduced from a combinatorial viewpoint. (This talk is based on the paper [https://arxiv.org/abs/2611.14057](https://arxiv.org/abs/2611.14057).)
