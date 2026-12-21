@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <!-- sin x on [0, 2π] and its averages over six cells -->
-  <rect width="32" height="32" rx="6" fill="#fbf4e7"/>
-  <path d="M3 10.75 H7.33 V5.5 H11.67 V10.75 H16 V21.25 H20.33 V26.5 H24.67 V21.25 H29 V16 H3 Z" fill="#fdc894"/>
-  <path d="M3 10.75 H7.33 V5.5 H11.67 V10.75 H16 V21.25 H20.33 V26.5 H24.67 V21.25 H29" fill="none" stroke="#a66c2d" stroke-width="1.5"/>
-  <path d="M3 16 C5.12 10.37 7.15 5 9.5 5 S13.88 10.37 16 16 S20.15 27 22.5 27 S26.88 21.63 29 16" fill="none" stroke="#57432c" stroke-width="1.1"/>
-</svg>
