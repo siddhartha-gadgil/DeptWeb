@@ -10,6 +10,7 @@ layout: null
   <meta name="description" content="Conference on hyperbolic conservation laws, 16–18 December 2026, organised by the Department of Mathematics, Indian Institute of Science, Bengaluru.">
   <meta property="og:title" content="Conservation Laws 2026, Department of Mathematics, IISc">
   <meta property="og:description" content="Theory, Numerics, and Scientific Computing. 16–18 December 2026, organised by the Department of Mathematics, Indian Institute of Science, Bengaluru.">
+  <link rel="icon" href="assets/img/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
@@ -31,6 +32,7 @@ layout: null
       <a href="#programme">Programme</a>
       <a href="#talks">Talks</a>
       <a href="#participants">Participants</a>
+      <a href="#certificates">Certificates</a>
       <a href="#contact">Contact</a>
     </nav>
     <div class="site-search" role="search">
@@ -45,13 +47,14 @@ layout: null
 <main class="page">
   <section id="home">
     <div class="hero">
-      <p class="host">Department of Mathematics<span>Indian Institute of Science, Bengaluru</span></p>
+      <!-- sin x on [0, 2π] and its averages over ten equal cells -->
+      <p class="host">Department of Mathematics<span>Indian Institute of Science, Bengaluru</span><svg viewBox="0 0 100 16" aria-hidden="true"><path class="exact" d="M0 8 C8.15 4.41 15.95 1 25 1 S41.85 4.41 50 8 S65.95 15 75 15 S91.85 11.59 100 8"/><path class="cells" d="M0 5.87 H10 V2.43 H20 V1.11 H30 V2.43 H40 V5.87 H50 V10.13 H60 V13.57 H70 V14.89 H80 V13.57 H90 V10.13 H100"/></svg></p>
       <h1>Conservation Laws</h1>
       <p class="subtitle">Theory, Numerics, and Scientific Computing</p>
       <a id="live" class="live" href="#programme" hidden></a>
     </div>
     <div class="grid-2">
-      <div class="card text-center">
+      <div class="card text-center when">
         <span class="label">Dates & Venue</span>
         <span class="emphasis">16th–18th December, 2026</span>
         <p><a href="https://maps.google.com/?q=Department+of+Computational+and+Data+Sciences,+IISc,+Bengaluru" target="_blank">Seminar Hall 102, Department of Computational and Data Sciences (CDS), IISc, Bengaluru</a></p>
@@ -224,6 +227,25 @@ layout: null
       {% endif %}
     </div>
   </section>
+
+  <section id="certificates">
+    <div class="hero"><h2>Certificates</h2></div>
+    <div class="card">
+      {% capture certificates_text %}{% include_relative _data/certificates.md %}{% endcapture %}
+      {% assign certificates = certificates_text | strip | split: nl | slice: 2, 10000 | where_exp: 'row', "row contains '|'" %}
+      <label class="participant-search-label" for="certificate-search">Type your name</label>
+      <input id="certificate-search" type="search" placeholder="Your name" autocomplete="off">
+      <ul id="certificate-list" class="participant-list">
+        {% for row in certificates %}
+        {% assign cert = row | split: '|' %}
+        {% assign institution = cert[1] | strip %}
+        <li><a href="{{ cert[2] | strip }}" target="_blank"><strong>{{ cert[0] | strip | escape }}</strong></a>{% if institution != empty %}<span>{{ institution | escape }}</span>{% endif %}</li>
+        {% endfor %}
+      </ul>
+      <p id="certificate-empty" hidden>No certificate under that name.</p>
+      <p class="certificate-contact">In case of any discrepancy, please write to the developer at <a href="mailto:snkkgp@gmail.com?cc=vaidyaganesh@iisc.ac.in&amp;subject=CLAWS%202026%20certificate">snkkgp@gmail.com</a> with a cc to the convener</p>
+    </div>
+  </section>
   <!-- Information Section (removed for now, will add locations back later)
   <section id="information">
     <div class="hero"><h2>Information</h2></div>
@@ -292,7 +314,9 @@ layout: null
 </main>
 
 <footer>
+  <p class="law">\(\bar u_i^{n+1} = \bar u_i^n - \tfrac{\Delta t}{\Delta x}\bigl(F^n_{i+1/2} - F^n_{i-1/2}\bigr)\)</p>
   <p>&copy; 2026 Conservation Laws, Department of Mathematics, IISc Bangalore</p>
+  <p class="credit">Site by <a href="https://math.iisc.ac.in/~nitishs/" target="_blank">math.iisc.ac.in/~nitishs</a> · snkkgp@gmail.com</p>
 </footer>
 
 <script src="assets/js/main.js?v={{ site.time | date: '%s' }}"></script>

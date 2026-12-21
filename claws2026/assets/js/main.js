@@ -39,6 +39,25 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Certificate search: names show once two letters are typed; dots and spaces don't matter
+  const certInput = document.getElementById('certificate-search');
+  const certList = document.getElementById('certificate-list');
+  if (certInput && certList) {
+    const squash = text => text.toLowerCase().replace(/[^a-z0-9]/g, '');
+    const certs = Array.from(certList.children);
+    const filterCerts = () => {
+      const query = squash(certInput.value);
+      let visible = 0;
+      certs.forEach(li => {
+        li.hidden = query.length < 2 || !squash(li.textContent).includes(query);
+        if (!li.hidden) visible += 1;
+      });
+      document.getElementById('certificate-empty').hidden = visible !== 0 || query.length < 2;
+    };
+    certInput.addEventListener('input', filterCerts);
+    filterCerts();
+  }
+
   // Rotate the short preview while the full list is closed.
   const participantDetails = document.getElementById('participants-details');
   const participantPreview = document.getElementById('participant-preview');
