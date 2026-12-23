@@ -191,28 +191,25 @@ function legacy_name(string $tok, ?string $on = null): string {
     return LEGACY_PEOPLE[$tok] ?? '';
 }
 
-// The Aug-Dec 2026 timetable: weekday numbers (0 = Sunday), minutes from midnight.
+// The Jan-Apr 2027 timetable: weekday numbers (0 = Sunday), minutes from midnight.
 // Generated from _data/courses.yaml. The timetable ends with the term, so after
 // CLASSES_UNTIL the halls are free of classes (the page's SEM.end says the same).
-const CLASSES_UNTIL = '2026-11-30';
+const CLASSES_UNTIL = '2027-04-30';
 const CLASSES = [
-    ['room' => 'LH-4', 'days' => [2, 4], 'start' => 600, 'end' => 690, 'code' => 'MA 212'],
-    ['room' => 'LH-4', 'days' => [1, 3, 5], 'start' => 540, 'end' => 600, 'code' => 'MA 219'],
-    ['room' => 'LH-4', 'days' => [1, 3, 5], 'start' => 600, 'end' => 660, 'code' => 'MA 231'],
-    ['room' => 'LH-4', 'days' => [2, 4], 'start' => 690, 'end' => 780, 'code' => 'MA 200'],
-    ['room' => 'LH-4', 'days' => [2, 4], 'start' => 510, 'end' => 600, 'code' => 'MA 221'],
-    ['room' => 'LH-4', 'days' => [1, 3, 5], 'start' => 660, 'end' => 720, 'code' => 'MA 261'],
-    ['room' => 'LH-5', 'days' => [1, 3, 5], 'start' => 660, 'end' => 720, 'code' => 'MA 223'],
-    ['room' => 'LH-5', 'days' => [1, 3, 5], 'start' => 900, 'end' => 960, 'code' => 'MA 232'],
-    ['room' => 'LH-5', 'days' => [2, 4], 'start' => 600, 'end' => 690, 'code' => 'MA 242'],
-    ['room' => 'LH-4', 'days' => [2, 4], 'start' => 840, 'end' => 930, 'code' => 'MA 361'],
-    ['room' => 'LH-5', 'days' => [2, 4], 'start' => 840, 'end' => 930, 'code' => 'MA 312'],
-    ['room' => 'LH-5', 'days' => [2, 4], 'start' => 930, 'end' => 1020, 'code' => 'MA 313'],
-    ['room' => 'LH-5', 'days' => [2, 4], 'start' => 690, 'end' => 780, 'code' => 'MA 315'],
-    ['room' => 'LH-5', 'days' => [1, 3, 5], 'start' => 480, 'end' => 540, 'code' => 'MA 310'],
-    ['room' => 'LH-3', 'days' => [2, 4], 'start' => 945, 'end' => 1035, 'code' => 'MA 347B'],
-    ['room' => 'LH-4', 'days' => [1, 3], 'start' => 810, 'end' => 900, 'code' => 'MA 333'],
-    ['room' => 'LH-4', 'days' => [1, 3, 5], 'start' => 720, 'end' => 780, 'code' => 'MA 215']
+    ['room' => 'LH-4', 'days' => [2, 4], 'start' => 690, 'end' => 780, 'code' => 'MA 224'],
+    ['room' => 'LH-4', 'days' => [1, 3, 5], 'start' => 900, 'end' => 960, 'code' => 'MA 241'],
+    ['room' => 'LH-4', 'days' => [1, 3, 5], 'start' => 660, 'end' => 720, 'code' => 'MA 213'],
+    ['room' => 'LH-4', 'days' => [2, 4], 'start' => 840, 'end' => 930, 'code' => 'MA 222'],
+    ['room' => 'LH-4', 'days' => [1, 3, 5], 'start' => 840, 'end' => 900, 'code' => 'MA 235'],
+    ['room' => 'LH-5', 'days' => [2, 4], 'start' => 840, 'end' => 930, 'code' => 'MA 262'],
+    ['room' => 'LH-5', 'days' => [2, 4], 'start' => 690, 'end' => 780, 'code' => 'MA 321'],
+    ['room' => 'LH-4', 'days' => [1, 3, 5], 'start' => 720, 'end' => 780, 'code' => 'MA 218'],
+    ['room' => 'LH-5', 'days' => [2, 4], 'start' => 510, 'end' => 600, 'code' => 'MA 220'],
+    ['room' => 'LH-5', 'days' => [1, 3, 5], 'start' => 840, 'end' => 900, 'code' => 'MA 387'],
+    ['room' => 'LH-5', 'days' => [2, 4], 'start' => 600, 'end' => 690, 'code' => 'MA 208'],
+    ['room' => 'LH-4', 'days' => [2, 4], 'start' => 600, 'end' => 690, 'code' => 'MA 347A'],
+    ['room' => 'LH-5', 'days' => [2, 4], 'start' => 930, 'end' => 1020, 'code' => 'MA 362'],
+    ['room' => 'LH-5', 'days' => [1, 3, 5], 'start' => 900, 'end' => 960, 'code' => 'MA 326']
 ];
 
 // ------------------------------------------------------------------ plumbing

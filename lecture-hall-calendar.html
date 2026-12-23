@@ -369,7 +369,7 @@ title: Lecture Hall Calendar
 
 <div class="rb-head" style="margin-bottom:12px;">
   <h2 style="margin-bottom:2px;">Lecture <span id="rb-h1">Hall</span> <span id="rb-h2">Calendar</span></h2>
-  <p class="text-muted" style="margin-bottom:0;">Lecture halls LH-1 to LH-5 and the Chairman's Room &middot; August&ndash;December 2026</p>
+  <p class="text-muted" style="margin-bottom:0;">Lecture halls LH-1 to LH-5 and the Chairman's Room &middot; January&ndash;April 2027</p>
 </div>
 
 <div class="rb-app">
@@ -461,7 +461,7 @@ null]
      page can never disagree about when a hall is occupied. -->
 <script type="application/json" id="rb-class-data">
 [
-{% assign sem = site.data.courses.aug2026 %}
+{% assign sem = site.data.courses.jan2027 %}
 {% assign cats = "core1,core-ug,core-intphd,core2,electives,ug" | split: "," %}
 {% for cat in cats %}{% assign list = sem[cat] %}{% if list %}{% for c in list %}
 {"code": {{ c.code | jsonify }}, "name": {{ c.name | jsonify }}, "instructor": {{ c.instructor | jsonify }}, "timing": {{ c.timing | jsonify }}, "venue": {{ c.venue | jsonify }}},
@@ -521,7 +521,7 @@ null]
   // Which semester the timetable below belongs to. Terms run August to November
   // and January to April; outside its own term the grid shows no classes, so
   // stale data cannot quietly block halls a year later.
-  var SEMESTER = "aug2026";
+  var SEMESTER = "jan2027";
   var SEM = (function (key) {
     var m = /^([a-z]{3})(\d{4})$/.exec(key) || [];
     var y = +m[2] || new Date().getFullYear();

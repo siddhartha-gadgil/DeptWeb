@@ -28,16 +28,16 @@ jan2027:
       instructor: Subhojoy Gupta
       prereq-courses: MA 221
       ug-prereq-courses: UM 204
-      timing: TBA
-      venue: TBA
+      timing: "Tue, Thu: 11:30 - 1:00"
+      venue: "LH-4"
     - code: MA 241
       name: Ordinary Differential Equations
       credits: "3:1"
       instructor: Ganesh Vaidya
       prereq-courses: MA 221
       ug-prereq-courses: UM 204
-      timing: TBA
-      venue: TBA
+      timing: "Mon, Wed, Fri: 3:00 - 4:00"
+      venue: "LH-4"
   core-intphd:
     - code: MA 213
       name: Algebra II
@@ -45,54 +45,54 @@ jan2027:
       instructor: R. Venkatesh
       prereq-courses: MA 212
       ug-prereq-courses: ""
-      timing: TBA
-      venue: TBA
+      timing: "Mon, Wed, Fri: 11:00 - 12:00"
+      venue: "LH-4"
     - code: MA 222
       name: "Measure & Integration"
       credits: "3:1"
       instructor: Gautam Bharali
       prereq-courses: MA 221
       ug-prereq-courses: UM 204
-      timing: TBA
-      venue: TBA
+      timing: "Tue, Thu: 2:00 - 3:30"
+      venue: "LH-4"
     - code: MA 235
       name: Introduction to Differentiable Manifolds
       instructor: Harish Seshadri
       prereq-courses: MA 221
       ug-prereq-courses: ""
-      timing: TBA
-      venue: TBA
+      timing: "Mon, Wed, Fri: 2:00 - 3:00"
+      venue: "LH-4"
   electives:
     - code: MA 262
       name: Introduction to Stochastic Processes
       instructor: Arvind Ayyer
-      timing: TBA
-      venue: TBA
+      timing: "Tue, Thu: 2:00 - 3:30"
+      venue: "LH-5"
     - code: MA 321
       name: Analysis III
       instructor: Muna Naik
-      timing: TBA
-      venue: TBA
+      timing: "Tue, Thu: 11:30 - 1:00"
+      venue: "LH-5"
     - code: MA 218
       name: Number Theory
       instructor: Soumya Das
-      timing: TBA
-      venue: TBA
+      timing: "Mon, Wed, Fri: 12:00 - 1:00"
+      venue: "LH-4"
     - code: MA 220
       name: Representation Theory of Finite Groups
       instructor: Radhika Ganapathy
-      timing: TBA
-      venue: TBA
+      timing: "Tue, Thu: 8:30 - 10:00"
+      venue: "LH-5"
     - code: MA 387
       name: Representation Theory of Affine Lie Algebras
       instructor: R. Venkatesh
-      timing: TBA
-      venue: TBA
+      timing: "Mon, Wed, Fri: 2:00 - 3:00"
+      venue: "LH-5"
     - code: MA 208
       name: Proofs and Programs
       instructor: Siddhartha Gadgil
-      timing: TBA
-      venue: TBA
+      timing: "Tue, Thu: 10:00 - 11:30"
+      venue: "LH-5"
     # - code: "TBA"
     #   name: "TBA"
     #   instructor: Srikanth K. Iyer
@@ -101,18 +101,18 @@ jan2027:
     - code: MA 347A
       name: Topics in Finite Elements
       instructor: Thirupathi Gudi
-      timing: TBA
-      venue: TBA
+      timing: "Tue, Thu: 10:00 - 11:30"
+      venue: "LH-4"
     - code: MA 362
       name: "Stochastic Processes"
       instructor: Manjunath Krishnapur
-      timing: TBA
-      venue: TBA
+      timing: "Tue, Thu: 3:30 - 5:00"
+      venue: "LH-5"
     - code: MA 326
       name: Fourier Analysis
       instructor: Muna Naik
-      timing: TBA
-      venue: TBA
+      timing: "Mon, Wed, Fri: 3:00 - 4:00"
+      venue: "LH-5"
 
 
 aug2026:

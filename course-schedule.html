@@ -93,7 +93,7 @@ title: Course Schedule
 <div class="cs-head">
   <div>
     <h2 style="margin-bottom:2px;">Course Schedule</h2>
-    <p class="text-muted" style="margin-bottom:0;">August-December 2026</p>
+    <p class="text-muted" style="margin-bottom:0;">January-April 2027</p>
   </div>
   <div class="cs-head-right no-print">
     <button id="cs-pdf-btn" class="btn" style="background-color:#772953; color:#fff; display:none;" onclick="window.print()">
@@ -158,7 +158,7 @@ title: Course Schedule
 
 <script type="application/json" id="cs-course-data">
 [
-{% assign semester = site.data.courses.aug2026 %}
+{% assign semester = site.data.courses.jan2027 %}
 {% assign cats = "core1,core-ug,core-intphd,core2,electives,ug" | split: "," %}
 {% for cat in cats %}
 {% assign list = semester[cat] %}
