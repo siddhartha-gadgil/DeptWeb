@@ -1,4 +1,6 @@
 ---
+# The Venue you wanted has already been booked. Please visit https://math.iisc.ac.in/lecture-hall-calendar.html and change venue accordingly.
+published: false
 speaker: Supratim Jana (IISc Mathematics)
 title: "Near invariance in Hardy space and its extensions"
 date: 29 December, 2026
