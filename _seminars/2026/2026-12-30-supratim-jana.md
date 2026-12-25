@@ -1,6 +1,4 @@
 ---
-# The Venue you wanted has already been booked. Please visit https://math.iisc.ac.in/lecture-hall-calendar.html and change venue accordingly.
-published: false
 speaker: Supratim Jana (IISc Mathematics)
 title: "Dual truncated Hankel operators"
 date: 30 December, 2026
