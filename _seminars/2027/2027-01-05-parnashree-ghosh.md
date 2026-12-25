@@ -13,4 +13,5 @@ geometry of Asanuma varieties ( the famous counter examples to Affine fibration 
 actually same as their equivalence classes under automorphism of plane. Finally we see an application of this result to construct the following:
 1. Moduli of arbitrarily large dimensions which consist of pairwise non- equivalent lines. 
 2. Moduli of arbitrarily large dimensions which consist of pairwise non- isomorphic Asanuma varieties.
+
 This is based on a joint work with Jérémy Blanc.
