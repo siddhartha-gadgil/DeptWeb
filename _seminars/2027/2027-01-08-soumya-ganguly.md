@@ -3,9 +3,9 @@ speaker: Soumya Ganguly (Rutgers University, USA)
 title: "Expanding Kähler–Ricci solitons, Steinness, and automorphism groups"
 date: 8 January, 2027
 time: 4 pm
-venue: LH-1, Mathematics Department
-series: "APRG Seminar"
-website: https://math.iisc.ac.in/~aprg/index.php?id=seminar26-27
+venue:  LH-1, Mathematics Department (Joint with the <a target="_blank" href="https://math.iisc.ac.in/~aprg/index.php?id=seminar26-27#2027-01-08">APRG Seminar</a>)
+series: "Geometry & Topology Seminar"
+website: https://math.iisc.ac.in/geometry-topology-seminar.html
 ---
 
 Extending the classical characterization of pseudoconvexity due to Mok and Yau, we characterize Steinness of relatively compact domains in complex manifolds, under
