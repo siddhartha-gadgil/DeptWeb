@@ -2,7 +2,7 @@
 speaker: Nilava Metya (Rutgers University, USA)
 title: "Maximum Likelihood degrees via one-edge chordal completion"
 date: 6 January, 2027
-time: 4 pm
+time: 2 pm
 venue: LH-1, Mathematics Department
 series: "Algebra & Combinatorics Seminar"
 website: https://math.iisc.ac.in/~khare/algcomb26-27.html
